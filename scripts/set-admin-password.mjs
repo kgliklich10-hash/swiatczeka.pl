@@ -84,4 +84,9 @@ const hashPattern = /(const ADMIN_HASH = Buffer\.from\(')[0-9a-f]+(', 'hex'\))/;
 const source = readFileSync(file, 'utf8');
 if (!saltPattern.test(source) || !hashPattern.test(source)) fail('Nie znaleziono miejsca na hasło w pliku auth.ts.');
 writeFileSync(file, source.replace(saltPattern, `$1${salt.toString('hex')}$2`).replace(hashPattern, `$1${hash.toString('hex')}$2`));
+if (useDialog) {
+  // To samo hasło trafia do schowka, żeby wkleić je do menedżera haseł i przy logowaniu bez literówki.
+  const copied = spawnSync('pbcopy', [], { input: password, env: { ...process.env, LC_CTYPE: 'UTF-8' } }).status === 0;
+  if (copied) console.log('Hasło jest w schowku: wklej je do menedżera haseł.');
+}
 console.log('\nGotowe. Nowe hasło jest zapisane jako skrót. Zacznie działać po wdrożeniu strony.');
