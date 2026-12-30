@@ -5,9 +5,9 @@ const cookieName = 'swiatczeka_session';
 const sessionDuration = 60 * 60 * 24 * 14;
 
 // Jedyne konto administratora. W repozytorium jest tylko hash hasła (scrypt), nie samo hasło.
-const ADMIN_EMAIL = 'anka@swiatczeka.pl';
-const ADMIN_SALT = Buffer.from('5ca3df132f58d273dafd1e3f1c8887a7', 'hex');
-const ADMIN_HASH = Buffer.from('3299aecc0fbef5c4ab546907877815075deaedbf87d86d6d5a21f35a7bce090b', 'hex');
+const ADMIN_EMAIL = 'kgliklich10@gmail.com';
+const ADMIN_SALT = Buffer.from('e3887773ea4f47c6d4791c30bd36fd00', 'hex');
+const ADMIN_HASH = Buffer.from('2937fa245e467d87f020c30e222225e20403cd8f3f56cf9e3369231f206caa3a', 'hex');
 
 function sessionSecret() {
   const explicit = process.env.SESSION_SECRET;
