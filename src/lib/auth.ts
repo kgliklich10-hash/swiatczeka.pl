@@ -6,8 +6,8 @@ const sessionDuration = 60 * 60 * 24 * 14;
 
 // Jedyne konto administratora. W repozytorium jest tylko hash hasła (scrypt), nie samo hasło.
 const ADMIN_EMAIL = 'kgliklich10@gmail.com';
-const ADMIN_SALT = Buffer.from('e3887773ea4f47c6d4791c30bd36fd00', 'hex');
-const ADMIN_HASH = Buffer.from('2937fa245e467d87f020c30e222225e20403cd8f3f56cf9e3369231f206caa3a', 'hex');
+const ADMIN_SALT = Buffer.from('935419a77cff1dadaff72a84ebf8abba', 'hex');
+const ADMIN_HASH = Buffer.from('420cbb58d617e9ea01de2ec45be5028dbb3a6c52abb5a17ff8564ee78bea89b6', 'hex');
 
 function sessionSecret() {
   const explicit = process.env.SESSION_SECRET;
